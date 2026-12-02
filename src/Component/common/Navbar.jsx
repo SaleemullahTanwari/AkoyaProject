@@ -1,0 +1,389 @@
+
+// import { useEffect, useState } from 'react'
+// import { Link, NavLink, useLocation } from 'react-router-dom'
+// import { FiMenu, FiX } from 'react-icons/fi'
+
+// const SCROLL_AFTER = 50
+
+// const links = [
+//   { label: 'Home', to: '/' },
+//   { label: 'Services', to: '/services' },
+//   { label: 'About', to: '/about' },
+//   { label: 'Vision & Mission', to: '/vision-mission' },
+//   { label: 'Contact', to: '/contact' },
+// ]
+
+// const Navbar = () => {
+//   const [open, setOpen] = useState(false)
+//   const [scrolled, setScrolled] = useState(false)
+
+//   const { pathname } = useLocation()
+
+//   // Vision & Mission page detection
+//   const isVisionMission = pathname === '/vision-mission'
+
+//   // Scroll detection
+//   useEffect(() => {
+//     const handleScroll = () => {
+//       setScrolled(window.scrollY > SCROLL_AFTER)
+//     }
+
+//     handleScroll()
+
+//     window.addEventListener('scroll', handleScroll, {
+//       passive: true,
+//     })
+
+//     return () => {
+//       window.removeEventListener('scroll', handleScroll)
+//     }
+//   }, [])
+
+//   // Page change
+//   useEffect(() => {
+//     setOpen(false)
+//     window.scrollTo(0, 0)
+//     setScrolled(false)
+//   }, [pathname])
+
+//   // Navbar styles
+//   const navbarStyle = {
+//     backgroundColor: isVisionMission
+//       ? 'rgba(35, 32, 30, 0.85)'
+//       : scrolled || open
+//         ? 'rgba(175, 174, 172, 0.40)'
+//         : 'transparent',
+
+//     backdropFilter:
+//       isVisionMission || scrolled || open
+//         ? 'blur(14px)'
+//         : 'none',
+
+//     WebkitBackdropFilter:
+//       isVisionMission || scrolled || open
+//         ? 'blur(14px)'
+//         : 'none',
+
+//     transition: 'all 300ms ease',
+//   }
+
+//   // Navigation link styling
+//   const linkClass = ({ isActive }) =>
+//     `font-semibold uppercase transition-colors duration-300 hover:text-[#D4B13C] ${
+//       isActive ? 'text-[#D4B13C]' : 'text-white'
+//     }`
+
+//   // Button styling
+//   const btn =
+//     'rounded-full border border-[#D4B13C] px-5 py-2 font-semibold text-white transition-all duration-300 hover:bg-[#D4B13C]/20'
+
+//   return (
+//     <header
+//       className="fixed left-0 top-0 z-[9999] w-full"
+//       style={navbarStyle}
+//     >
+//       <nav className="flex h-[70px] items-center justify-between px-5">
+
+//         {/* Logo */}
+//         <Link to="/" className="flex items-center">
+//           <img
+//             src="https://lundary.vercel.app/companylogo.png"
+//             alt="Akoya Luxury Laundry"
+//             className="h-12 w-auto"
+//           />
+//         </Link>
+
+//         {/* Desktop Navigation */}
+//         <ul className="hidden items-center gap-8 lg:flex">
+//           {links.map((item) => (
+//             <li key={item.to}>
+//               <NavLink
+//                 to={item.to}
+//                 end={item.to === '/'}
+//                 className={linkClass}
+//               >
+//                 {item.label}
+//               </NavLink>
+//             </li>
+//           ))}
+//         </ul>
+
+//         {/* Desktop Buttons */}
+//         <div className="hidden items-center gap-3 lg:flex">
+
+//           <button className={btn}>
+//             العربية
+//           </button>
+
+//           <Link to="/login" className={btn}>
+//             Client Login
+//           </Link>
+
+//           <Link
+//             to="/book"
+//             className="rounded-full border border-[#D4B13C] bg-[#D4B13C] px-5 py-3 font-semibold text-black transition-all duration-300 hover:bg-white"
+//           >
+//             Book Now
+//           </Link>
+
+//         </div>
+
+//         {/* Mobile Menu Button */}
+//         <button
+//           onClick={() => setOpen(!open)}
+//           aria-label="Toggle menu"
+//           aria-expanded={open}
+//           className="text-2xl text-white lg:hidden"
+//         >
+//           {open ? <FiX /> : <FiMenu />}
+//         </button>
+
+//       </nav>
+
+//       {/* Mobile Navigation */}
+//       {open && (
+//         <div className="flex flex-col gap-4 border-t border-white/20 px-5 pb-6 pt-4 lg:hidden">
+
+//           {links.map((item) => (
+//             <NavLink
+//               key={item.to}
+//               to={item.to}
+//               end={item.to === '/'}
+//               onClick={() => setOpen(false)}
+//               className={linkClass}
+//             >
+//               {item.label}
+//             </NavLink>
+//           ))}
+
+//           <button className={btn}>
+//             العربية
+//           </button>
+
+//           <Link
+//             to="/login"
+//             onClick={() => setOpen(false)}
+//             className={`${btn} text-center`}
+//           >
+//             Client Login
+//           </Link>
+
+//           <Link
+//             to="/book"
+//             onClick={() => setOpen(false)}
+//             className="rounded-full bg-[#D4B13C] px-5 py-2 text-center font-semibold text-black"
+//           >
+//             Book Now
+//           </Link>
+
+//         </div>
+//       )}
+
+//     </header>
+//   )
+// }
+
+// export default Navbar
+
+
+
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { FiMenu, FiX } from 'react-icons/fi'
+
+const SCROLL_AFTER = 50
+
+// Route of your booking page (same as in App.jsx <Route path="...">)
+const BOOKING_ROUTE = '/book-now'
+
+const links = [
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'About', to: '/about' },
+  { label: 'Vision & Mission', to: '/vision-mission' },
+  { label: 'Contact', to: '/contact' },
+]
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  const { pathname } = useLocation()
+
+  // Vision & Mission page detection
+  const isVisionMission = pathname === '/vision-mission'
+
+  // Scroll detection
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > SCROLL_AFTER)
+    }
+
+    handleScroll()
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
+  // Page change
+  useEffect(() => {
+    setOpen(false)
+    window.scrollTo(0, 0)
+    setScrolled(false)
+  }, [pathname])
+
+  // Navbar styles
+  const navbarStyle = {
+    backgroundColor: isVisionMission
+      ? 'rgba(35, 32, 30, 0.85)'
+      : scrolled || open
+        ? 'rgba(175, 174, 172, 0.40)'
+        : 'transparent',
+
+    backdropFilter:
+      isVisionMission || scrolled || open
+        ? 'blur(14px)'
+        : 'none',
+
+    WebkitBackdropFilter:
+      isVisionMission || scrolled || open
+        ? 'blur(14px)'
+        : 'none',
+
+    transition: 'all 300ms ease',
+  }
+
+  // Navigation link styling
+  const linkClass = ({ isActive }) =>
+    `font-semibold uppercase transition-colors duration-300 hover:text-[#D4B13C] ${
+      isActive ? 'text-[#D4B13C]' : 'text-white'
+    }`
+
+  // Button styling (dark background so it is visible on any page)
+  const btn =
+    'rounded-full border border-[#D4B13C] bg-black/40 px-5 py-2 font-semibold text-white transition-all duration-300 hover:bg-[#D4B13C]/30'
+
+  // Book Now button styling
+  const bookBtn =
+    'rounded-full border border-[#D4B13C] bg-[#D4B13C] px-5 py-2.5 font-semibold text-black transition-all duration-300 hover:bg-white'
+
+  return (
+    <header
+      className="fixed left-0 top-0 z-[9999] w-full"
+      style={navbarStyle}
+    >
+      <nav className="flex h-[70px] items-center justify-between px-5">
+
+        {/* Logo */}
+        <Link to="/" className="flex items-center">
+          <img
+            src="https://lundary.vercel.app/companylogo.png"
+            alt="Akoya Luxury Laundry"
+            className="h-12 w-auto"
+          />
+        </Link>
+
+        {/* Desktop Navigation */}
+        <ul className="hidden items-center gap-8 lg:flex">
+          {links.map((item) => (
+            <li key={item.to}>
+              <NavLink
+                to={item.to}
+                end={item.to === '/'}
+                className={linkClass}
+              >
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop Buttons */}
+        <div className="hidden items-center gap-3 lg:flex">
+
+          <button className={btn}>
+            العربية
+          </button>
+
+          <Link to="/login" className={btn}>
+            Client Login
+          </Link>
+
+          <Link to={BOOKING_ROUTE} className={bookBtn}>
+            Book Now
+          </Link>
+
+        </div>
+
+        {/* Mobile: Book Now (always visible) + Menu button */}
+        <div className="flex items-center gap-3 lg:hidden">
+
+          <Link
+            to={BOOKING_ROUTE}
+            className="rounded-full border border-[#D4B13C] bg-[#D4B13C] px-4 py-2 text-sm font-semibold text-black"
+          >
+            Book Now
+          </Link>
+
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="text-2xl text-white"
+          >
+            {open ? <FiX /> : <FiMenu />}
+          </button>
+
+        </div>
+
+      </nav>
+
+      {/* Mobile Navigation */}
+      {open && (
+        <div className="flex flex-col gap-4 border-t border-white/20 px-5 pb-6 pt-4 lg:hidden">
+
+          {links.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              onClick={() => setOpen(false)}
+              className={linkClass}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+
+          <button className={btn}>
+            العربية
+          </button>
+
+          <Link
+            to="/login"
+            onClick={() => setOpen(false)}
+            className={`${btn} text-center`}
+          >
+            Client Login
+          </Link>
+
+          <Link
+            to={BOOKING_ROUTE}
+            onClick={() => setOpen(false)}
+            className="rounded-full bg-[#D4B13C] px-5 py-2 text-center font-semibold text-black"
+          >
+            Book Now
+          </Link>
+
+        </div>
+      )}
+
+    </header>
+  )
+}
+
+export default Navbar
