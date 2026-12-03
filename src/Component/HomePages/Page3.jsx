@@ -21,7 +21,7 @@ const Page3 = () => {
   const [selected, setSelected] = useState('standard')
 
   return (
-    <section className="bg-white px-5 py-16 lg:px-12">
+    <section className="bg-white px-5 py-9 lg:px-8">
       {/* Heading */}
       <div className="text-center">
         <h2 className="text-3xl font-bold text-neutral-900 md:text-5xl">
@@ -33,13 +33,13 @@ const Page3 = () => {
       </div>
 
       {/* Cards */}
-      <div className="mx-auto mt-14 grid max-w-[1050px] gap-8 md:grid-cols-2">
+      <div className="mx-auto mt-10 grid max-w-[1050px] gap-8 md:grid-cols-2">
         {options.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSelected(item.id)}
-            className={`rounded-3xl bg-[#F5E0DA] p-10 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] ${
+            className={`rounded-3xl bg-[#F5E0DA] p-6 text-left sm:p-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.18)] ${
               selected === item.id ? 'shadow-lg' : 'shadow-none'
             }`}
           >
@@ -55,7 +55,7 @@ const Page3 = () => {
       <div className="mt-12 text-center">
         <Link
           to="/Services"
-          className="inline-block rounded-full bg-[#D4AF37] px-7 py-3 text-base font-medium text-neutral-900 shadow-md transition-all duration-300 hover:scale-105 hover:bg-[#e0bd4a] hover:shadow-lg"
+          className="inline-block rounded-full bg-[#D4AF37] px-5 py-2.5 text-sm font-medium text-neutral-900 shadow-md sm:px-7 sm:py-3 sm:text-base transition-all duration-300 hover:scale-105 hover:bg-[#e0bd4a] hover:shadow-lg"
         >
           Continue to Garment Selection
         </Link>

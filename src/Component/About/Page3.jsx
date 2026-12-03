@@ -22,7 +22,7 @@ const steps = [
 
 export default function ServiceJourney() {
   return (
-    <section className="bg-[#f8f5f1] px-4 py-20 sm:px-6">
+    <section className="bg-[#f8f5f1] px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center text-4xl font-light text-neutral-900 sm:text-5xl">
           Our Service Journey

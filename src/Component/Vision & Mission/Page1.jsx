@@ -39,7 +39,7 @@ export default function VisionMission() {
           {/* LEFT COLUMN (sticky) */}
           <div className="flex flex-col gap-6 lg:sticky lg:top-24">
             {/* Image card */}
-            <div className="relative h-[700px] overflow-hidden rounded-xl shadow-[0_6px_20px_rgba(0,0,0,0.1)]">
+            <div className="relative h-[420px] overflow-hidden rounded-xl lg:h-[700px] shadow-[0_6px_20px_rgba(0,0,0,0.1)]">
               <img
                 src="https://lundary.vercel.app/terms/ourmission.jpeg"
                 alt="Akoya fragrance and towels"
@@ -77,7 +77,7 @@ export default function VisionMission() {
                   Vision
                 </h3>
               </div>
-              <div className="flex items-center px-8 py-10">
+              <div className="flex items-center px-5 py-8 sm:px-8 sm:py-10">
                 <p className="text-[15px] leading-[1.8] text-slate-700">
                   To redefine fabric care and personal luxury in Qatar through innovation,
                   fragrance, and flawless service — making Akoya Premium Laundry the symbol of
@@ -88,7 +88,7 @@ export default function VisionMission() {
 
             {/* Mission */}
             <div className="grid min-h-[300px] grid-cols-1 overflow-hidden rounded-xl bg-white shadow-[0_6px_20px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.18)] sm:grid-cols-[1fr_40%]">
-              <div className="order-2 flex items-center px-8 py-10 sm:order-1">
+              <div className="order-2 flex items-center px-5 py-8 sm:order-1 sm:px-8 sm:py-10">
                 <p className="text-[15px] leading-[1.8] text-slate-700">
                   At Akoya Premium Laundry, we strive to offer premium laundry, delivery, and
                   custom perfume solutions that combine technology, artistry, and care. Our

@@ -80,9 +80,9 @@ const MediaCard = ({ step }) => {
 // Text Card
 const StepInfo = ({ step }) => {
   return (
-    <div className="rounded-lg bg-white p-10 shadow-md transition-all duration-500 hover:-translate-y-1 hover:shadow-xl">
+    <div className="rounded-lg bg-white p-6 shadow-md sm:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl">
 
-      <h3 className="mb-3 text-[26px] font-medium text-[#2E241F]">
+      <h3 className="mb-3 text-xl font-medium text-[#2E241F] sm:text-[26px]">
         {step.title}
       </h3>
 
@@ -109,7 +109,7 @@ const StepInfo = ({ step }) => {
 // Main Component
 const Page6 = () => {
   return (
-    <section className="bg-[#F8F5F2] px-4 py-16">
+    <section className="bg-[#F8F5F2] px-4 py-8">
 
       {/* Heading */}
       <div className="mb-12 text-center">
@@ -175,7 +175,7 @@ const Page6 = () => {
 
       {/* Button */}
       <div className="mt-14 text-center">
-        <button className="rounded-full bg-[#2E241F] px-8 py-3 text-xs font-semibold tracking-wider text-white transition-all duration-300 hover:bg-[#D9AF32] hover:shadow-lg">
+        <button className="rounded-full bg-[#2E241F] px-6 py-2.5 text-xs font-semibold tracking-wider sm:px-8 sm:py-3 text-white transition-all duration-300 hover:bg-[#D9AF32] hover:shadow-lg">
           Schedule Your Pickup +
         </button>
       </div>

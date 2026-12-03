@@ -90,7 +90,7 @@
 //               )}
 
 //               {/* Image area: gradient background + full width image */}
-//               <div className="relative h-[423px] w-full overflow-hidden rounded-t-[22px] bg-gradient-to-b from-white via-[#d9d9d9] to-[#7f7f7f]">
+//               <div className="relative h-[300px] w-full overflow-hidden sm:h-[423px] rounded-t-[22px] bg-gradient-to-b from-white via-[#d9d9d9] to-[#7f7f7f]">
 //                 <img
 //                   src={o.image}
 //                   alt={o.title}
@@ -98,7 +98,7 @@
 //                   className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-110"
 //                 />
 //                 <span
-//                   className={`absolute bottom-4 left-4 rounded-full px-5 py-2.5 text-[15px] font-bold ${
+//                   className={`absolute bottom-3 left-3 rounded-full px-3.5 py-1.5 text-sm font-bold sm:bottom-4 sm:left-4 sm:px-5 sm:py-2.5 sm:text-[15px] ${
 //                     isSelected || o.badge === 'Included'
 //                       ? 'bg-[#1c1c1c] text-[#d4af37]'
 //                       : 'bg-[#d4af37] text-neutral-900'
@@ -109,7 +109,7 @@
 //               </div>
 
 //               {/* Body */}
-//               <div className="px-7 pb-7 pt-6">
+//               <div className="px-5 pb-5 pt-5 sm:px-7 sm:pb-7 sm:pt-6">
 //                 <h3 className="text-[22px] font-medium text-neutral-900">{o.title}</h3>
 //                 <p className="mt-3 text-base leading-7 text-neutral-700">{o.desc}</p>
 
@@ -132,7 +132,7 @@
 //         <Link
 //           to={BOOKING_ROUTE}
 //           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-//           className="inline-flex items-center gap-3 rounded-full bg-[#1c1c1c] px-8 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105 hover:bg-[#d4af37] hover:text-black"
+//           className="inline-flex items-center gap-3 rounded-full bg-[#1c1c1c] px-6 py-3 text-sm font-bold text-white sm:px-8 sm:py-3.5 transition-all duration-300 hover:scale-105 hover:bg-[#d4af37] hover:text-black"
 //         >
 //           Book Your Order
 //           <FiShoppingBag size={16} />
@@ -198,7 +198,7 @@ export default function Packaging() {
   const [selected, setSelected] = useState('fabric')
 
   return (
-    <section className="bg-[#f8f6f3] px-4 py-14 sm:px-8">
+    <section className="bg-[#f8f6f3] px-4 py-8 sm:px-8">
       {/* Heading */}
       <div className="text-center">
         <h2 className="text-3xl font-light text-neutral-900 sm:text-4xl">The Final Touch</h2>
@@ -212,7 +212,7 @@ export default function Packaging() {
       </div>
 
       {/* Cards */}
-      <div className="mx-auto mt-14 grid max-w-[1400px] grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-10 grid max-w-[1400px] grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {options.map((o) => {
           const isSelected = selected === o.id
           return (
@@ -234,7 +234,7 @@ export default function Packaging() {
               )}
 
               {/* Image area: gradient background + full width image */}
-              <div className="relative h-[423px] w-full overflow-hidden rounded-t-[22px] bg-gradient-to-b from-white via-[#d9d9d9] to-[#7f7f7f]">
+              <div className="relative h-[300px] w-full overflow-hidden sm:h-[423px] rounded-t-[22px] bg-gradient-to-b from-white via-[#d9d9d9] to-[#7f7f7f]">
                 <img
                   src={o.image}
                   alt={o.title}
@@ -242,7 +242,7 @@ export default function Packaging() {
                   className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-110"
                 />
                 <span
-                  className={`absolute bottom-4 left-4 rounded-full px-5 py-2.5 text-[15px] font-bold ${
+                  className={`absolute bottom-3 left-3 rounded-full px-3.5 py-1.5 text-sm font-bold sm:bottom-4 sm:left-4 sm:px-5 sm:py-2.5 sm:text-[15px] ${
                     isSelected || o.badge === 'Included'
                       ? 'bg-[#1c1c1c] text-[#d4af37]'
                       : 'bg-[#d4af37] text-neutral-900'
@@ -253,7 +253,7 @@ export default function Packaging() {
               </div>
 
               {/* Body */}
-              <div className="px-7 pb-7 pt-6">
+              <div className="px-5 pb-5 pt-5 sm:px-7 sm:pb-7 sm:pt-6">
                 <h3 className="text-[22px] font-medium text-neutral-900">{o.title}</h3>
                 <p className="mt-3 text-base leading-7 text-neutral-700">{o.desc}</p>
 
@@ -276,7 +276,7 @@ export default function Packaging() {
         <Link
           to={BOOKING_ROUTE}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex items-center gap-3 rounded-full bg-[#1c1c1c] px-8 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105 hover:bg-[#d4af37] hover:text-black"
+          className="inline-flex items-center gap-3 rounded-full bg-[#1c1c1c] px-6 py-3 text-sm font-bold text-white sm:px-8 sm:py-3.5 transition-all duration-300 hover:scale-105 hover:bg-[#d4af37] hover:text-black"
         >
           Book Your Order
           <FiShoppingBag size={16} />

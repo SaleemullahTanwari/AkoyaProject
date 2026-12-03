@@ -21,13 +21,13 @@ const team = [
 
 export default function Team() {
   return (
-    <section className="bg-white px-4 py-20 sm:px-6">
+    <section className="bg-white px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center text-4xl font-light text-neutral-900 sm:text-5xl">
           Meet Our Fabric Specialists
         </h2>
         <div className="mx-auto mt-6 h-px w-32 bg-neutral-300" />
-        <p className="mx-auto mt-8 max-w-3xl text-center text-lg leading-8 text-neutral-800">
+        <p className="mx-auto mt-5 max-w-3xl text-center text-lg leading-8 text-neutral-800">
           Our team of garment care experts brings decades of combined experience
           in handling luxury fabrics
         </p>

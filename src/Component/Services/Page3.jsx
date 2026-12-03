@@ -19,7 +19,7 @@ export default function Page3() {
 
         <Link
           to="/contact"
-          className="mt-9 inline-flex h-[58px] items-center gap-3 rounded-full bg-[#d4af37] px-10 text-lg font-semibold text-neutral-900 transition-colors duration-300 hover:bg-white hover:text-black"
+          className="mt-9 inline-flex h-12 items-center gap-3 rounded-full bg-[#d4af37] px-6 text-base sm:h-[58px] sm:px-10 sm:text-lg font-semibold text-neutral-900 transition-colors duration-300 hover:bg-white hover:text-black"
         >
           Contact Concierge
           <svg

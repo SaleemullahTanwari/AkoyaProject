@@ -25,7 +25,7 @@ const collections = [
 
 const Page2 = () => {
   return (
-    <section className="bg-[#FAF8F5] px-5 py-13 lg:px-9 has-[450px] bg-[#F9F6F6]" >
+    <section className="bg-[#FAF8F5] px-3 py-9 lg:px-8 has-[450px] bg-[#F9F6F6]" >
       {/* Heading */}
       <div className="text-center">
         <h2 className="text-2xl font-light text-neutral-900 md:text-4xl">Signature Lines</h2>
@@ -40,7 +40,7 @@ const Page2 = () => {
       </div>
 
       {/* Cards */}
-      <div className="mx-auto mt-14 grid max-w-[1100px] gap-8 md:grid-cols-3">
+      <div className="mx-auto mt-8 grid max-w-[1100px] gap-8 md:grid-cols-3">
         {collections.map((item) => (
           <article
             key={item.title}
@@ -65,7 +65,7 @@ const Page2 = () => {
 
               <Link
                 to="/services"
-                className="mt-3 flex w-fit items-center gap-1 rounded-full bg-[#D4B13C] px-5 py-2 text-base font-medium text-black transition hover:bg-[#e8c54e]"
+                className="mt-3 flex w-fit items-center gap-1 rounded-full bg-[#D4B13C] px-4 py-1.5 text-sm font-medium text-black transition hover:bg-[#e8c54e] sm:px-5 sm:py-2 sm:text-base"
               >
                 Discover
                 <FiChevronRight />
@@ -79,7 +79,7 @@ const Page2 = () => {
       <div className="mt-12 text-center">
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-900 px-8 py-3 text-base text-neutral-900 transition hover:bg-neutral-900 hover:text-white"
+          className="inline-flex items-center gap-2 rounded-full border border-neutral-900 px-5 py-2.5 text-sm text-neutral-900 sm:px-8 sm:py-3 sm:text-base transition hover:bg-neutral-900 hover:text-white"
         >
           View All Collections
           <FiArrowRight />

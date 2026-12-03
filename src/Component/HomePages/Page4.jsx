@@ -40,7 +40,7 @@ const Page4 = () => {
   }
 
   return (
-    <section className="bg-gray-100 px-6 py-14 lg:px-12">
+    <section className="bg-gray-100 px-6 py-9 lg:px-8">
       {/* Heading */}
       <div className="text-center">
         <h2 className="text-3xl font-bold text-slate-900 md:text-5xl">Akoya Signature Fragrances</h2>
@@ -50,7 +50,7 @@ const Page4 = () => {
       </div>
 
       {/* Cards */}
-      <div className="mx-auto mt-14 grid max-w-[1500px] gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto mt-12 grid max-w-[1500px] gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {fragrances.map((item) => (
           <article
             key={item.name}
@@ -67,7 +67,7 @@ const Page4 = () => {
                 <button
                   type="button"
                   onClick={goToBooking}
-                  className="rounded-full bg-[#D4AF37] px-5 py-1.5 text-base font-medium text-white transition hover:bg-[#c29b2c]"
+                  className="rounded-full bg-[#D4AF37] px-4 py-1 text-sm font-medium text-white sm:px-5 sm:py-1.5 sm:text-base transition hover:bg-[#c29b2c]"
                 >
                   Add
                 </button>

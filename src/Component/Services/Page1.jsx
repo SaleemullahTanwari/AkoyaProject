@@ -63,7 +63,7 @@ export default function AkoyaHero() {
 
         <a
           href="#booking"
-          className="mt-12 rounded-full bg-[#d4af37] px-8 py-3 text-lg font-medium text-black shadow-lg transition hover:bg-[#e2c050]"
+          className="mt-12 rounded-full bg-[#d4af37] px-6 py-2.5 text-base font-medium text-black shadow-lg sm:px-8 sm:py-3 sm:text-lg transition hover:bg-[#e2c050]"
         >
           Book a Collection
         </a>

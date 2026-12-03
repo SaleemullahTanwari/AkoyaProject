@@ -16,7 +16,7 @@ export default function ScheduleBanner() {
 
         <a
           href="#booking"
-          className="mt-12 rounded-full bg-[#d4af37] px-4 py-3 text-xl font-medium text-neutral-900 transition-colors duration-300 hover:bg-black hover:text-white sm:text-1xl"
+          className="mt-12 rounded-full bg-[#d4af37] px-4 py-2.5 text-base font-medium sm:py-3 sm:text-xl text-neutral-900 transition-colors duration-300 hover:bg-black hover:text-white sm:text-1xl"
         >
           Schedule Your Pickup
         </a>

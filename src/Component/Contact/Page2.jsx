@@ -117,7 +117,7 @@ export default function ContactSection() {
           {/* RIGHT: Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-xl bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:p-10"
+            className="rounded-xl bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:p-10"
           >
             <h3 className="text-xl font-semibold text-neutral-900">Send us a message</h3>
 

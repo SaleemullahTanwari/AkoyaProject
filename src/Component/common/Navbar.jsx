@@ -5,6 +5,12 @@
 
 // const SCROLL_AFTER = 50
 
+// // Route of your booking page (same as in App.jsx <Route path="...">)
+// const BOOKING_ROUTE = '/book-now'
+
+// // Has no page on purpose: the catch-all route in App.jsx shows the 404 page
+// const LOGIN_ROUTE = '/login'
+
 // const links = [
 //   { label: 'Home', to: '/' },
 //   { label: 'Services', to: '/services' },
@@ -73,9 +79,13 @@
 //       isActive ? 'text-[#D4B13C]' : 'text-white'
 //     }`
 
-//   // Button styling
+//   // Button styling (dark background so it is visible on any page)
 //   const btn =
-//     'rounded-full border border-[#D4B13C] px-5 py-2 font-semibold text-white transition-all duration-300 hover:bg-[#D4B13C]/20'
+//     'rounded-full border border-[#D4B13C] bg-black/40 px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#D4B13C]/30 lg:px-5 lg:text-base'
+
+//   // Book Now button styling
+//   const bookBtn =
+//     'rounded-full border border-[#D4B13C] bg-[#D4B13C] px-5 py-2.5 font-semibold text-black transition-all duration-300 hover:bg-white'
 
 //   return (
 //     <header
@@ -115,28 +125,36 @@
 //             العربية
 //           </button>
 
-//           <Link to="/login" className={btn}>
+//           <Link to={LOGIN_ROUTE} className={btn}>
 //             Client Login
 //           </Link>
 
-//           <Link
-//             to="/book"
-//             className="rounded-full border border-[#D4B13C] bg-[#D4B13C] px-5 py-3 font-semibold text-black transition-all duration-300 hover:bg-white"
-//           >
+//           <Link to={BOOKING_ROUTE} className={bookBtn}>
 //             Book Now
 //           </Link>
 
 //         </div>
 
-//         {/* Mobile Menu Button */}
-//         <button
-//           onClick={() => setOpen(!open)}
-//           aria-label="Toggle menu"
-//           aria-expanded={open}
-//           className="text-2xl text-white lg:hidden"
-//         >
-//           {open ? <FiX /> : <FiMenu />}
-//         </button>
+//         {/* Mobile: Book Now (always visible) + Menu button */}
+//         <div className="flex items-center gap-3 lg:hidden">
+
+//           <Link
+//             to={BOOKING_ROUTE}
+//             className="rounded-full border border-[#D4B13C] bg-[#D4B13C] px-4 py-2 text-sm font-semibold text-black"
+//           >
+//             Book Now
+//           </Link>
+
+//           <button
+//             onClick={() => setOpen(!open)}
+//             aria-label="Toggle menu"
+//             aria-expanded={open}
+//             className="text-2xl text-white"
+//           >
+//             {open ? <FiX /> : <FiMenu />}
+//           </button>
+
+//         </div>
 
 //       </nav>
 
@@ -161,7 +179,7 @@
 //           </button>
 
 //           <Link
-//             to="/login"
+//             to={LOGIN_ROUTE}
 //             onClick={() => setOpen(false)}
 //             className={`${btn} text-center`}
 //           >
@@ -169,9 +187,9 @@
 //           </Link>
 
 //           <Link
-//             to="/book"
+//             to={BOOKING_ROUTE}
 //             onClick={() => setOpen(false)}
-//             className="rounded-full bg-[#D4B13C] px-5 py-2 text-center font-semibold text-black"
+//             className="rounded-full bg-[#D4B13C] px-4 py-2 text-center text-sm font-semibold text-black"
 //           >
 //             Book Now
 //           </Link>
@@ -187,6 +205,9 @@
 
 
 
+
+
+
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { FiMenu, FiX } from 'react-icons/fi'
@@ -195,6 +216,16 @@ const SCROLL_AFTER = 50
 
 // Route of your booking page (same as in App.jsx <Route path="...">)
 const BOOKING_ROUTE = '/book-now'
+
+// Has no page on purpose: the catch-all route in App.jsx shows the 404 page
+const LOGIN_ROUTE = '/login'
+
+// Pages that start with a dark photo, so the navbar can start transparent there.
+// Every other page (login/404, about, vision, ...) gets the dark navbar from the start.
+const HERO_PAGES = ['/', '/services', '/contact', BOOKING_ROUTE]
+
+// Navbar background when it is dark. Make it lighter or darker by changing the last number (0 to 1).
+const DARK_BG = 'rgba(25, 25, 25, 0.92)'
 
 const links = [
   { label: 'Home', to: '/' },
@@ -210,8 +241,10 @@ const Navbar = () => {
 
   const { pathname } = useLocation()
 
-  // Vision & Mission page detection
-  const isVisionMission = pathname === '/vision-mission'
+  const hasHero = HERO_PAGES.includes(pathname)
+
+  // Dark when: scrolled, mobile menu open, or the page has no dark photo at the top
+  const isDark = scrolled || open || !hasHero
 
   // Scroll detection
   useEffect(() => {
@@ -239,21 +272,13 @@ const Navbar = () => {
 
   // Navbar styles
   const navbarStyle = {
-    backgroundColor: isVisionMission
-      ? 'rgba(35, 32, 30, 0.85)'
-      : scrolled || open
-        ? 'rgba(175, 174, 172, 0.40)'
-        : 'transparent',
+    backgroundColor: isDark ? DARK_BG : 'transparent',
 
-    backdropFilter:
-      isVisionMission || scrolled || open
-        ? 'blur(14px)'
-        : 'none',
+    backdropFilter: isDark ? 'blur(14px)' : 'none',
 
-    WebkitBackdropFilter:
-      isVisionMission || scrolled || open
-        ? 'blur(14px)'
-        : 'none',
+    WebkitBackdropFilter: isDark ? 'blur(14px)' : 'none',
+
+    boxShadow: isDark ? '0 2px 20px rgba(0, 0, 0, 0.25)' : 'none',
 
     transition: 'all 300ms ease',
   }
@@ -266,7 +291,7 @@ const Navbar = () => {
 
   // Button styling (dark background so it is visible on any page)
   const btn =
-    'rounded-full border border-[#D4B13C] bg-black/40 px-5 py-2 font-semibold text-white transition-all duration-300 hover:bg-[#D4B13C]/30'
+    'rounded-full border border-[#D4B13C] bg-black/40 px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#D4B13C]/30 lg:px-5 lg:text-base'
 
   // Book Now button styling
   const bookBtn =
@@ -310,7 +335,7 @@ const Navbar = () => {
             العربية
           </button>
 
-          <Link to="/login" className={btn}>
+          <Link to={LOGIN_ROUTE} className={btn}>
             Client Login
           </Link>
 
@@ -364,7 +389,7 @@ const Navbar = () => {
           </button>
 
           <Link
-            to="/login"
+            to={LOGIN_ROUTE}
             onClick={() => setOpen(false)}
             className={`${btn} text-center`}
           >
@@ -374,7 +399,7 @@ const Navbar = () => {
           <Link
             to={BOOKING_ROUTE}
             onClick={() => setOpen(false)}
-            className="rounded-full bg-[#D4B13C] px-5 py-2 text-center font-semibold text-black"
+            className="rounded-full bg-[#D4B13C] px-4 py-2 text-center text-sm font-semibold text-black"
           >
             Book Now
           </Link>
@@ -386,4 +411,4 @@ const Navbar = () => {
   )
 }
 
-export default Navbar
+export default Navbar 

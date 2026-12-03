@@ -34,7 +34,7 @@ const Page7 = () => {
           </div>
 
           {/* Exclusive Badge */}
-          <div className="absolute -top-5 right-0 z-10 flex items-center gap-2 rounded-full bg-[#D9B332] px-6 py-4 text-sm font-bold text-black shadow-lg md:-right-5">
+          <div className="absolute -top-5 right-0 z-10 flex items-center gap-2 rounded-full bg-[#D9B332] px-4 py-2.5 text-xs font-bold text-black shadow-lg sm:px-6 sm:py-4 sm:text-sm md:-right-5">
             <Sparkles size={18} />
             EXCLUSIVE
           </div>
@@ -88,7 +88,7 @@ const Page7 = () => {
           <div className="flex flex-wrap items-center gap-4">
 
             {/* Request Invitation */}
-            <button className="group flex items-center gap-3 rounded-full border-2 border-[#D9B332] px-7 py-4 text-sm font-semibold text-[#D9B332] transition-all duration-300 hover:bg-[#D9B332] hover:text-black">
+            <button className="group flex items-center gap-3 rounded-full border-2 border-[#D9B332] px-5 py-3 text-sm font-semibold sm:px-7 sm:py-4 text-[#D9B332] transition-all duration-300 hover:bg-[#D9B332] hover:text-black">
 
               Request Invitation
 
@@ -100,7 +100,7 @@ const Page7 = () => {
             </button>
 
             {/* Learn More */}
-            <button className="flex items-center gap-3 rounded-full bg-[#D9B332] px-8 py-4 text-sm font-semibold text-black transition-all duration-300 hover:bg-white">
+            <button className="flex items-center gap-3 rounded-full bg-[#D9B332] px-6 py-3 text-sm font-semibold text-black transition-all sm:px-8 sm:py-4 duration-300 hover:bg-white">
 
               Learn More
 

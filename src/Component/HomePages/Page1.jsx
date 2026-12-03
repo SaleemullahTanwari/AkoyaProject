@@ -81,7 +81,7 @@
 //                   {slide.subtitle}
 //                 </p>
 
-//                 <button className="mt-8 rounded-full bg-[#D4B13C] px-8 py-3 text-lg font-medium text-black transition hover:bg-[#e8c54e]">
+//                 <button className="mt-8 rounded-full bg-[#D4B13C] px-5 py-2.5 text-base font-medium text-black transition hover:bg-[#e8c54e] sm:px-8 sm:py-3 sm:text-lg">
 //                   {slide.button}
 //                 </button>
 //               </div>
@@ -94,18 +94,18 @@
 //       <button
 //         onClick={prevSlide}
 //         aria-label="Previous slide"
-//         className="absolute left-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
+//         className="absolute left-2 top-1/2 z-20 flex h-9 w-9 sm:left-6 sm:h-12 sm:w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
 //       >
-//         <FiChevronLeft size={28} />
+//         <FiChevronLeft size={28} className="h-5 w-5 sm:h-7 sm:w-7" />
 //       </button>
 
 //       {/* Next Button */}
 //       <button
 //         onClick={nextSlide}
 //         aria-label="Next slide"
-//         className="absolute right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
+//         className="absolute right-2 top-1/2 z-20 flex h-9 w-9 sm:right-6 sm:h-12 sm:w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
 //       >
-//         <FiChevronRight size={28} />
+//         <FiChevronRight size={28} className="h-5 w-5 sm:h-7 sm:w-7" />
 //       </button>
 
 //       {/* Slider Dots */}
@@ -216,7 +216,7 @@ const Page1 = () => {
                 {/* Button ab /book-now page par le jata hai */}
                 <Link
                   to="/book-now"
-                  className="mt-8 inline-block rounded-full bg-[#D4B13C] px-8 py-3 text-lg font-medium text-black transition hover:bg-[#e8c54e]"
+                  className="mt-8 inline-block rounded-full bg-[#D4B13C] px-5 py-2.5 text-base font-medium text-black transition hover:bg-[#e8c54e] sm:px-8 sm:py-3 sm:text-lg"
                 >
                   {slide.button}
                 </Link>
@@ -230,18 +230,18 @@ const Page1 = () => {
       <button
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="absolute left-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
+        className="absolute left-2 top-1/2 z-20 flex h-9 w-9 sm:left-6 sm:h-12 sm:w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
       >
-        <FiChevronLeft size={28} />
+        <FiChevronLeft size={28} className="h-5 w-5 sm:h-7 sm:w-7" />
       </button>
 
       {/* Next Button */}
       <button
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
+        className="absolute right-2 top-1/2 z-20 flex h-9 w-9 sm:right-6 sm:h-12 sm:w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-[#D4B13C] transition hover:bg-black/80"
       >
-        <FiChevronRight size={28} />
+        <FiChevronRight size={28} className="h-5 w-5 sm:h-7 sm:w-7" />
       </button>
 
       {/* Slider Dots */}
