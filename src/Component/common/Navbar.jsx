@@ -1,4 +1,5 @@
 
+
 // import { useEffect, useState } from 'react'
 // import { Link, NavLink, useLocation } from 'react-router-dom'
 // import { FiMenu, FiX } from 'react-icons/fi'
@@ -10,6 +11,13 @@
 
 // // Has no page on purpose: the catch-all route in App.jsx shows the 404 page
 // const LOGIN_ROUTE = '/login'
+
+// // Pages that start with a dark photo, so the navbar can start transparent there.
+// // Every other page (login/404, about, vision, ...) gets the dark navbar from the start.
+// const HERO_PAGES = ['/', '/services', '/contact', BOOKING_ROUTE]
+
+// // Navbar background when it is dark. Make it lighter or darker by changing the last number (0 to 1).
+// const DARK_BG = 'rgba(25, 25, 25, 0.92)'
 
 // const links = [
 //   { label: 'Home', to: '/' },
@@ -25,8 +33,10 @@
 
 //   const { pathname } = useLocation()
 
-//   // Vision & Mission page detection
-//   const isVisionMission = pathname === '/vision-mission'
+//   const hasHero = HERO_PAGES.includes(pathname)
+
+//   // Dark when: scrolled, mobile menu open, or the page has no dark photo at the top
+//   const isDark = scrolled || open || !hasHero
 
 //   // Scroll detection
 //   useEffect(() => {
@@ -54,21 +64,13 @@
 
 //   // Navbar styles
 //   const navbarStyle = {
-//     backgroundColor: isVisionMission
-//       ? 'rgba(35, 32, 30, 0.85)'
-//       : scrolled || open
-//         ? 'rgba(175, 174, 172, 0.40)'
-//         : 'transparent',
+//     backgroundColor: isDark ? DARK_BG : 'transparent',
 
-//     backdropFilter:
-//       isVisionMission || scrolled || open
-//         ? 'blur(14px)'
-//         : 'none',
+//     backdropFilter: isDark ? 'blur(14px)' : 'none',
 
-//     WebkitBackdropFilter:
-//       isVisionMission || scrolled || open
-//         ? 'blur(14px)'
-//         : 'none',
+//     WebkitBackdropFilter: isDark ? 'blur(14px)' : 'none',
+
+//     boxShadow: isDark ? '0 2px 20px rgba(0, 0, 0, 0.25)' : 'none',
 
 //     transition: 'all 300ms ease',
 //   }
@@ -201,18 +203,18 @@
 //   )
 // }
 
-// export default Navbar
-
-
-
-
+// export default Navbar 
 
 
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { FiMenu, FiX } from 'react-icons/fi'
+import { useLanguage } from './LanguageContext'
 
 const SCROLL_AFTER = 50
+
+// Mobile menu khula ho aur itne pixel scroll ho to menu khud band ho jaye
+const CLOSE_MENU_AFTER_SCROLL = 30
 
 // Route of your booking page (same as in App.jsx <Route path="...">)
 const BOOKING_ROUTE = '/book-now'
@@ -227,12 +229,13 @@ const HERO_PAGES = ['/', '/services', '/contact', BOOKING_ROUTE]
 // Navbar background when it is dark. Make it lighter or darker by changing the last number (0 to 1).
 const DARK_BG = 'rgba(25, 25, 25, 0.92)'
 
+// label ki jagah ab translation key hai
 const links = [
-  { label: 'Home', to: '/' },
-  { label: 'Services', to: '/services' },
-  { label: 'About', to: '/about' },
-  { label: 'Vision & Mission', to: '/vision-mission' },
-  { label: 'Contact', to: '/contact' },
+  { key: 'home', to: '/' },
+  { key: 'services', to: '/services' },
+  { key: 'about', to: '/about' },
+  { key: 'vision', to: '/vision-mission' },
+  { key: 'contact', to: '/contact' },
 ]
 
 const Navbar = () => {
@@ -240,13 +243,14 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
 
   const { pathname } = useLocation()
+  const { t, toggleLang } = useLanguage()
 
   const hasHero = HERO_PAGES.includes(pathname)
 
   // Dark when: scrolled, mobile menu open, or the page has no dark photo at the top
   const isDark = scrolled || open || !hasHero
 
-  // Scroll detection
+  // Scroll detection (navbar background)
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > SCROLL_AFTER)
@@ -262,6 +266,25 @@ const Navbar = () => {
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
+
+  // Mobile menu khula ho to page scroll karne par khud band ho jaye
+  useEffect(() => {
+    if (!open) return
+
+    const startY = window.scrollY
+
+    const closeOnScroll = () => {
+      if (Math.abs(window.scrollY - startY) > CLOSE_MENU_AFTER_SCROLL) {
+        setOpen(false)
+      }
+    }
+
+    window.addEventListener('scroll', closeOnScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', closeOnScroll)
+    }
+  }, [open])
 
   // Page change
   useEffect(() => {
@@ -298,17 +321,18 @@ const Navbar = () => {
     'rounded-full border border-[#D4B13C] bg-[#D4B13C] px-5 py-2.5 font-semibold text-black transition-all duration-300 hover:bg-white'
 
   return (
-    <header
-      className="fixed left-0 top-0 z-[9999] w-full"
-      style={navbarStyle}
-    >
+  <header
+  translate="no"
+  className="fixed left-0 top-0 z-[9999] w-full"
+  style={navbarStyle}
+>
       <nav className="flex h-[70px] items-center justify-between px-5">
 
         {/* Logo */}
         <Link to="/" className="flex items-center">
           <img
             src="https://lundary.vercel.app/companylogo.png"
-            alt="Akoya Luxury Laundry"
+            alt={t('logoAlt')}
             className="h-12 w-auto"
           />
         </Link>
@@ -322,7 +346,7 @@ const Navbar = () => {
                 end={item.to === '/'}
                 className={linkClass}
               >
-                {item.label}
+                {t(item.key)}
               </NavLink>
             </li>
           ))}
@@ -331,16 +355,16 @@ const Navbar = () => {
         {/* Desktop Buttons */}
         <div className="hidden items-center gap-3 lg:flex">
 
-          <button className={btn}>
-            العربية
+          <button onClick={toggleLang} className={btn}>
+            {t('switchLang')}
           </button>
 
           <Link to={LOGIN_ROUTE} className={btn}>
-            Client Login
+            {t('login')}
           </Link>
 
           <Link to={BOOKING_ROUTE} className={bookBtn}>
-            Book Now
+            {t('book')}
           </Link>
 
         </div>
@@ -352,12 +376,12 @@ const Navbar = () => {
             to={BOOKING_ROUTE}
             className="rounded-full border border-[#D4B13C] bg-[#D4B13C] px-4 py-2 text-sm font-semibold text-black"
           >
-            Book Now
+            {t('book')}
           </Link>
 
           <button
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label={t('toggleMenu')}
             aria-expanded={open}
             className="text-2xl text-white"
           >
@@ -380,12 +404,18 @@ const Navbar = () => {
               onClick={() => setOpen(false)}
               className={linkClass}
             >
-              {item.label}
+              {t(item.key)}
             </NavLink>
           ))}
 
-          <button className={btn}>
-            العربية
+          <button
+            onClick={() => {
+              toggleLang()
+              setOpen(false)
+            }}
+            className={btn}
+          >
+            {t('switchLang')}
           </button>
 
           <Link
@@ -393,7 +423,7 @@ const Navbar = () => {
             onClick={() => setOpen(false)}
             className={`${btn} text-center`}
           >
-            Client Login
+            {t('login')}
           </Link>
 
           <Link
@@ -401,7 +431,7 @@ const Navbar = () => {
             onClick={() => setOpen(false)}
             className="rounded-full bg-[#D4B13C] px-4 py-2 text-center text-sm font-semibold text-black"
           >
-            Book Now
+            {t('book')}
           </Link>
 
         </div>
@@ -411,4 +441,4 @@ const Navbar = () => {
   )
 }
 
-export default Navbar 
+export default Navbar

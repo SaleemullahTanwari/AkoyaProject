@@ -12,3 +12,11 @@
 
 
 
+iframe.skiptranslate {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+
+
